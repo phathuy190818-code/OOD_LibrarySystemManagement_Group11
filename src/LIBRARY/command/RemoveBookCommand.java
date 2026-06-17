@@ -16,7 +16,7 @@ public class RemoveBookCommand implements Command {
 		this.id = id;
 	}
 
-	@Override
+//Ham thuc thi
 	public boolean execute() {
 
 		// Goi BookService de thuc hien chuc nang xoa sach.

@@ -8,16 +8,13 @@ public class AddBookCommand implements Command {
 
 	// Doi tuong xu ly nghiep vu sach.
 	private BookService bookService;
-
-	// Sach can them.
 	private Book book;
 
 	public AddBookCommand(BookService bookService, Book book) {
 		this.bookService = bookService;
 		this.book = book;
 	}
-
-	@Override
+//Ham thuc thi
 	public boolean execute() {
 
 		// Goi BookService de thuc hien chuc nang them sach.

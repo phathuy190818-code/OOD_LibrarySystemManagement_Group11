@@ -1,11 +1,10 @@
 package LIBRARY.strategy;
 
-/**
- * Interface ReportStrategy: Thanh phan Strategy: tach thuat toan de co the thay doi hanh vi linh hoat.
- */
+// Interface Strategy khai bao phuong thuc tao bao cao
+// Moi loai bao cao se cai dat giao dien nay
+
 public interface ReportStrategy {
-	/**
-	 * Tao bao cao theo chien luoc bao cao dang duoc chon.
-	 */
+	// Tao noi dung bao cao va tra ve duoi dang chuoi
 	public String generateReport();
+
 }

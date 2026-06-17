@@ -124,44 +124,76 @@ public class LibrarianController {
 		});
 	}
 
-	/**
-	 * Them du lieu hoac doi tuong moi vao danh sach/bo quan ly.
-	 */
 	private void addBook() {
+
+		// Kiem tra cac truong bat buoc.
+		// Neu ma sach hoac ten sach rong thi khong cho phep them.
 		if (isBlank(view.getBookId()) || isBlank(view.getTitleText())) {
 			view.showMessage("Ma sach va ten sach khong duoc de trong!");
 			return;
 		}
 
+		// Tao doi tuong sach tu du lieu nguoi dung nhap tren giao dien.
 		Book book = new Book(view.getBookId(), view.getTitleText(), view.getAuthor(), view.getCategory(), true,
 				view.getPrice(), 0);
+
+		// Tao lenh them sach theo mau thiet ke Command.
 		Command command = new AddBookCommand(system.getBookService(), book);
+
+		// Gui lenh cho CommandInvoker thuc thi.
 		boolean result = invoker.run(command);
 
+		// Neu them sach thanh cong.
 		if (result) {
-			// Luu them BookDetail de man hinh nguoi dung co the xem chi tiet sach vua them.
+
+			// Tao them doi tuong BookDetail de luu thong tin chi tiet cua sach.
+			// Thong tin nay co the duoc su dung de hien thi cho nguoi dung.
 			system.getDatabases().addBookDetail(new BookDetail(view.getBookId(), view.getTitleText(),
 					view.getQuantity(), view.getAuthor(), view.getCategory(), view.getPrice()));
+
+			// Xoa du lieu tren form sau khi them thanh cong.
 			view.clearBookForm();
+
+			// Thong bao ket qua cho thu thu.
 			view.showMessage("Them thanh cong!");
+
 		} else {
+
+			// Truong hop them that bai.
+			// Nguyen nhan co the la trung ma sach hoac du lieu khong hop le.
 			view.showMessage("Them sach khong thanh cong!");
 		}
+
+		// Cap nhat lai giao dien de hien thi du lieu moi nhat.
 		refreshAll();
 	}
 
-	/**
-	 * Xoa du lieu khoi danh sach neu thoa dieu kien nghiep vu.
-	 */
 	private void removeBook() {
+
+		// Lay ma sach do thu thu nhap tren giao dien.
 		String id = view.askRemoveBookId();
+
+		// Neu ma sach rong thi khong thuc hien xoa.
+		// Co the hien thong bao de nguoi dung biet ly do.
 		if (isBlank(id)) {
+			view.showMessage("Ma sach khong duoc de trong!");
 			return;
 		}
 
+		// Tao lenh xoa sach theo mau Command.
 		Command command = new RemoveBookCommand(system.getBookService(), id);
+
+		// Gui lenh cho CommandInvoker thuc thi.
 		boolean result = invoker.run(command);
-		view.showMessage(result ? "Xoa thanh cong!" : "Xoa sach khong thanh cong!");
+
+		// Hien thi thong bao ket qua cho nguoi dung.
+		if (result) {
+			view.showMessage("Xoa thanh cong!");
+		} else {
+			view.showMessage("Xoa sach khong thanh cong!");
+		}
+
+		// Cap nhat lai du lieu len giao dien.
 		refreshAll();
 	}
 
