@@ -27,6 +27,8 @@ public class BorrowHistory {
 	private boolean finePaid;
 	// paymentFailed = true neu thanh toan tien phat bi loi.
 	private boolean paymentFailed;
+	// lưu trữ tiền phạt sau khi trả trễ
+	private double fineAmount;
 
 	/**
 	 * Constructor khoi tao doi tuong BorrowHistory va gan cac phu thuoc/du lieu ban dau.
@@ -44,6 +46,7 @@ public class BorrowHistory {
 		this.late = false;
 		this.finePaid = false;
 		this.paymentFailed = false;
+		this.fineAmount = 0;
 	}
 
 	/**
@@ -146,6 +149,12 @@ public class BorrowHistory {
 	 */
 	public int getBorrowYear() {
 		return borrowYear;
+	}
+	public double getFineAmount() {
+		return fineAmount;
+	}
+	public void setFineAmount(double fineAmount) {
+		this.fineAmount = fineAmount;
 	}
 
 	// Tinh so ngay qua han tra sach, an toan khi chua co ngay tra hoac han tra.

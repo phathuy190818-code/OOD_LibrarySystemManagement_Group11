@@ -108,6 +108,18 @@ public class MainController implements NotificationObserver {
 				returnSelectedBook();
 			}
 		});
+		view.addPayFineListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				payFine();
+			}
+		});
+		view.addReturnRefreshListener(new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				refreshReturnFineData();
+			}
+		});
 
 		view.addNotificationRefreshListener(new ActionListener() {
 			/**
@@ -254,10 +266,26 @@ public class MainController implements NotificationObserver {
 		view.showBooks(system.getDatabases().getBooks());
 		Customer customer = getCurrentCustomer();
 		if (customer != null) {
+			system.getFineService().refreshFinePreview(customer, DateUtil.today());
 			view.showBorrowedBooks(system.getDatabases().getHistories(), customer);
 		}
 		refreshDueBookNotifications();
 	}
+	// Fine preview flow:
+		// Duoc goi khi nguoi dung bam nut "Lam moi" trong trang Tra sach.
+		// Method nay khong tra sach va khong danh dau khach vi pham.
+		// No chi yeu cau FineService tinh lai tien phat tam tinh den ngay hien tai,
+		// sau do refresh bang de cot "Tien phat" cap nhat ma khong can bam Tra sach.
+		private void refreshReturnFineData() {
+			Customer customer = getCurrentCustomer();
+			if (customer == null) {
+				view.showMessage("Chuc nang lam moi tien phat chi danh cho nguoi dung.");
+				return;
+			}
+			system.getFineService().refreshFinePreview(customer, DateUtil.today());
+			refreshUserData();
+			view.showMessage("Da lam moi tien phat den ngay " + DateUtil.format(DateUtil.today()));
+		}
 
 	/**
 	 * Xu ly thong bao cho nguoi dung theo Observer pattern.
@@ -290,6 +318,27 @@ public class MainController implements NotificationObserver {
 		});
 		dueBookTimer.setInitialDelay(0);
 		dueBookTimer.start();
+	}
+	private void payFine() {
+		Customer customer = getCurrentCustomer();
+		if (customer == null) {
+			view.showMessage("Chuc nang thanh toan phat chi danh cho nguoi dung.");
+			return;
+		}
+
+		double totalFine = system.getPayment().getTotalFine(customer);
+		if (totalFine <= 0) {
+			view.showMessage("Khach hang khong co tien phat can thanh toan.");
+			return;
+		}
+
+		boolean success = system.getPayment().confirmPayment(customer);
+		if (success) {
+			view.showMessage("Thanh toan thanh cong! Tong tien phat: " + totalFine);
+		} else {
+			view.showMessage("Thanh toan that bai! Tong tien phat: " + totalFine);
+		}
+		refreshUserData();
 	}
 
 	/**

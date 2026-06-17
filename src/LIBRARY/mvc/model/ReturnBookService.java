@@ -96,6 +96,8 @@ public class ReturnBookService {
 					customer.setViolation(true);
 					// Tinh tien phat bang FineStrategy.
 					double fine = fineStrategy.calculateFine(history);
+					// Trả quá hạn set lại dữ liệu tiền phạt
+					history.setFineAmount(fine);
 					// Neu sach co nguoi dat truoc thi thong bao sach da san sang.
 					notifyReservedBookIfNeeded(book);
 					/**

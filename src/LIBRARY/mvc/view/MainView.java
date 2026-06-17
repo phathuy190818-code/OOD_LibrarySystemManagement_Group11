@@ -70,6 +70,7 @@ public class MainView extends JFrame {
 	private JTextField actualReturnDateField;
 	private JButton confirmReturnButton;
 	private JButton payFineButton;
+	private JButton refreshReturnButton;
 	private JButton returnBackButton;
 
 	private JLabel detailTitleLabel;
@@ -315,9 +316,11 @@ public class MainView extends JFrame {
 		JPanel buttonPanel = new JPanel();
 		confirmReturnButton = new JButton("Tra sach");
 		payFineButton = new JButton("Thanh toan phat");
+		refreshReturnButton = new JButton("Lam moi");
 		returnBackButton = new JButton("Quay lai");
 		buttonPanel.add(confirmReturnButton);
 		buttonPanel.add(payFineButton);
+		buttonPanel.add(refreshReturnButton);
 		buttonPanel.add(returnBackButton);
 		bottomPanel.add(buttonPanel, BorderLayout.CENTER);
 		panel.add(bottomPanel, BorderLayout.SOUTH);
@@ -329,15 +332,6 @@ public class MainView extends JFrame {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				showHomeCard();
-			}
-		});
-		payFineButton.addActionListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				showMessage("Thanh toan thanh cong!");
 			}
 		});
 		return panel;
@@ -509,11 +503,15 @@ public class MainView extends JFrame {
 		int index = 1;
 		for (int i = 0; i < histories.size(); i++) {
 			BorrowHistory history = histories.get(i);
-			if (history.isReturned() || history.getCustomer() != customer) {
+			if (history.getCustomer() != customer) {
+				continue;
+			}
+			if(history.isReturned() && !history.isViolationRecord()) {
 				continue;
 			}
 			returnTableModel.addRow(new Object[] { index++, history.getBook().getIdBook(), history.getBook().getTitle(),
-					DateUtil.format(history.getBorrowDate()), DateUtil.format(history.getDueDate()), 0 });
+					DateUtil.format(history.getBorrowDate()), DateUtil.format(history.getDueDate()), 
+					formatMoney(history.getFineAmount()) });
 		}
 	}
 
@@ -663,6 +661,9 @@ public class MainView extends JFrame {
 		notificationContentPanel.add(createNotificationCard("Chua co thong bao moi.", "He thong"));
 		refreshNotificationPanel();
 	}
+	public void addPayFineListener(ActionListener listener) {
+		payFineButton.addActionListener(listener);
+	}
 
 	/**
 	 * Them du lieu hoac doi tuong moi vao danh sach/bo quan ly.
@@ -739,6 +740,10 @@ public class MainView extends JFrame {
 	 */
 	public void addConfirmReturnListener(ActionListener listener) {
 		confirmReturnButton.addActionListener(listener);
+	}
+	
+	public void addReturnRefreshListener(ActionListener listener) {
+		refreshReturnButton.addActionListener(listener);
 	}
 
 	/**
