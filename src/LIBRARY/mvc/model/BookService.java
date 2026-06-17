@@ -84,14 +84,4 @@ public class BookService {
 		}
 		return searchStrategy.search(database.getBooks(), keyword);
 	}
-
-	/**
-	 * Xu ly dat giu sach khi sach het hoac can xep hang cho.
-	 */
-	public boolean reserveBook(Book book, Customer customer) {
-		if (reservationService == null) {
-			return false;
-		}
-		return reservationService.reserveAvailableBook(book, customer);
-	}
 }
