@@ -222,7 +222,7 @@ public class MainController implements NotificationObserver {
 		}
 
 		//tien hanh dat giu cho
-		boolean success = system.getBookService().reserveBook(book, customer);
+		boolean success = system.getReservationService().reserveAvailableBook(book, customer);
 		if (success) {
 			view.showMessage("Dat giu cho thanh cong!");
 			refreshUserData();
