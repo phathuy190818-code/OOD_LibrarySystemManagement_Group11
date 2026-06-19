@@ -25,9 +25,8 @@ import LIBRARY.mvc.model.Customer;
 import LIBRARY.mvc.model.User;
 import LIBRARY.util.DateUtil;
 
-/**
- * Class LibrarianView: View trong mo hinh MVC: tao giao dien Swing, doc input va hien thi ket qua.
- */
+// Class LibrarianView: View trong mo hinh MVC: tao giao dien Swing, doc input va hien thi ket qua.
+
 public class LibrarianView extends JFrame {
 	private JLabel welcomeLabel;
 	private JTextField bookIdField;
@@ -55,7 +54,8 @@ public class LibrarianView extends JFrame {
 	private DefaultTableModel historyModel;
 
 	/**
-	 * Constructor khoi tao doi tuong LibrarianView va gan cac phu thuoc/du lieu ban dau.
+	 * Constructor khoi tao doi tuong LibrarianView va gan cac phu thuoc/du lieu ban
+	 * dau.
 	 */
 	public LibrarianView() {
 		super("Library Management - Thu thu");
@@ -163,14 +163,14 @@ public class LibrarianView extends JFrame {
 
 		bookModel = new DefaultTableModel(new Object[] { "Ma sach", "Ten sach", "Tac gia", "The loai", "Trang thai" },
 				0) {
-			
+
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false;
 			}
 		};
 		customerModel = new DefaultTableModel(new Object[] { "Ma KH", "Ten KH", "Email", "SDT", "Vi pham" }, 0) {
-			
+
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false;
@@ -178,7 +178,7 @@ public class LibrarianView extends JFrame {
 		};
 		historyModel = new DefaultTableModel(
 				new Object[] { "Khach hang", "Sach", "Ngay muon", "Han tra", "Da tra", "Tre han" }, 0) {
-			
+
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false;
@@ -207,6 +207,7 @@ public class LibrarianView extends JFrame {
 		panel.add(customerReportButton);
 		panel.add(bookReportButton);
 		panel.add(refreshButton);
+
 		return panel;
 	}
 
@@ -254,7 +255,8 @@ public class LibrarianView extends JFrame {
 	 */
 	public double getPrice() {
 		/**
-		 * Khai bao hop dong/phuong thuc parseDoubleSafe ma class trien khai phai dinh nghia.
+		 * Khai bao hop dong/phuong thuc parseDoubleSafe ma class trien khai phai dinh
+		 * nghia.
 		 */
 		return parseDoubleSafe(priceField.getText().trim(), 0);
 	}
@@ -264,14 +266,14 @@ public class LibrarianView extends JFrame {
 	 */
 	public int getQuantity() {
 		/**
-		 * Khai bao hop dong/phuong thuc parseIntSafe ma class trien khai phai dinh nghia.
+		 * Khai bao hop dong/phuong thuc parseIntSafe ma class trien khai phai dinh
+		 * nghia.
 		 */
 		return parseIntSafe(quantityField.getText().trim(), 1);
 	}
 
-	
 	public String getBorrowBookId() {
-		return borrowBookIdField.getText().trim(); //trim() dung de xoa khoang trang o dau va cuoi chuoi
+		return borrowBookIdField.getText().trim(); // trim() dung de xoa khoang trang o dau va cuoi chuoi
 	}
 
 	/**
@@ -281,7 +283,7 @@ public class LibrarianView extends JFrame {
 		return customerIdField.getText().trim();
 	}
 
-	//tra ve so ngay muon
+	// tra ve so ngay muon
 	public int getBorrowDays() {
 		return parseIntSafe(borrowDaysField.getText().trim(), 7);
 	}
@@ -350,6 +352,13 @@ public class LibrarianView extends JFrame {
 		quantityField.setText("");
 	}
 
+	public void clearBorrowReturnForm() {
+		borrowBookIdField.setText("");
+		customerIdField.setText("");
+		borrowDaysField.setText("");
+		returnBookIdField.setText("");
+	}
+
 	/**
 	 * Hien thi man hinh, thong bao hoac du lieu len giao dien.
 	 */
@@ -368,56 +377,34 @@ public class LibrarianView extends JFrame {
 		JOptionPane.showMessageDialog(this, new JScrollPane(area), "Bao cao", JOptionPane.INFORMATION_MESSAGE);
 	}
 
-	/**
-	 * Gan listener cho nut/chuc nang tren giao dien de Controller bat su kien.
-	 */
 	public void addAddBookListener(ActionListener listener) {
 		addBookButton.addActionListener(listener);
 	}
 
-	
 	public void addBorrowBookListener(ActionListener listener) {
 		borrowBookButton.addActionListener(listener);
 	}
 
-	/**
-	 * Gan listener cho nut/chuc nang tren giao dien de Controller bat su kien.
-	 */
 	public void addReturnBookListener(ActionListener listener) {
 		returnBookButton.addActionListener(listener);
 	}
 
-	/**
-	 * Gan listener cho nut/chuc nang tren giao dien de Controller bat su kien.
-	 */
 	public void addRemoveBookListener(ActionListener listener) {
 		removeBookButton.addActionListener(listener);
 	}
 
-	/**
-	 * Gan listener cho nut/chuc nang tren giao dien de Controller bat su kien.
-	 */
 	public void addCustomerReportListener(ActionListener listener) {
 		customerReportButton.addActionListener(listener);
 	}
 
-	/**
-	 * Gan listener cho nut/chuc nang tren giao dien de Controller bat su kien.
-	 */
 	public void addBookReportListener(ActionListener listener) {
 		bookReportButton.addActionListener(listener);
 	}
 
-	/**
-	 * Gan listener cho nut/chuc nang tren giao dien de Controller bat su kien.
-	 */
 	public void addRefreshListener(ActionListener listener) {
 		refreshButton.addActionListener(listener);
 	}
 
-	/**
-	 * Gan listener cho nut/chuc nang tren giao dien de Controller bat su kien.
-	 */
 	public void addLogoutListener(ActionListener listener) {
 		logoutButton.addActionListener(listener);
 	}
@@ -443,4 +430,5 @@ public class LibrarianView extends JFrame {
 			return defaultValue;
 		}
 	}
+
 }

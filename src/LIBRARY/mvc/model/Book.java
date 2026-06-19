@@ -1,8 +1,7 @@
 package LIBRARY.mvc.model;
 
-/**
- * Class Book: Model/Service trong mo hinh MVC: luu du lieu va xu ly nghiep vu thu vien.
- */
+//Class Book: Model/Service trong mo hinh MVC: luu du lieu va xu ly nghiep vu thu vien.
+
 public class Book {
 	private String idBook;
 	private String title;
@@ -12,9 +11,8 @@ public class Book {
 	private double price;
 	private int year; // Nam xuat ban, dung khi can hien thi thong tin sach.
 
-	/**
-	 * Constructor khoi tao doi tuong Book va gan cac phu thuoc/du lieu ban dau.
-	 */
+	// Constructor khoi tao doi tuong Book va gan cac phu thuoc/du lieu ban dau.
+
 	public Book(String idBook, String title, String author, String category, boolean status) {
 		super();
 		this.idBook = idBook;
@@ -24,39 +22,24 @@ public class Book {
 		this.status = status;
 	}
 
-	/**
-	 * Constructor khoi tao doi tuong Book va gan cac phu thuoc/du lieu ban dau.
-	 */
 	public Book(String idBook, String title, String author, String category, boolean status, double price, int year) {
 		this(idBook, title, author, category, status);
 		this.price = price;
 		this.year = year;
 	}
 
-	/**
-	 * Tra ve gia tri/thong tin dang duoc luu trong doi tuong.
-	 */
 	public String getIdBook() {
 		return idBook;
 	}
 
-	/**
-	 * Tra ve gia tri/thong tin dang duoc luu trong doi tuong.
-	 */
 	public String getTitle() {
 		return title;
 	}
 
-	/**
-	 * Tra ve gia tri/thong tin dang duoc luu trong doi tuong.
-	 */
 	public String getAuthor() {
 		return author;
 	}
 
-	/**
-	 * Tra ve gia tri/thong tin dang duoc luu trong doi tuong.
-	 */
 	public String getCategory() {
 		return category;
 	}
@@ -66,28 +49,20 @@ public class Book {
 		return status;
 	}
 
-	/**
-	 * Cap nhat gia tri hoac chien luoc de doi tuong su dung ve sau.
-	 */
 	public void setStatus(boolean status) {
 		this.status = status;
 	}
 
-	/**
-	 * Tra ve gia tri/thong tin dang duoc luu trong doi tuong.
-	 */
 	public double getPrice() {
 		return price;
 	}
 
-	/**
-	 * Tra ve gia tri/thong tin dang duoc luu trong doi tuong.
-	 */
 	public int getYear() {
 		return year;
 	}
 
-	// Tra ve chuoi thong tin de View quyet dinh cach hien thi, khong in console trong Model.
+	// Tra ve chuoi thong tin de View quyet dinh cach hien thi, khong in console
+	// trong Model.
 	public String getDisplayInfo() {
 		StringBuilder builder = new StringBuilder();
 		builder.append("Ma sach: ").append(idBook).append("\n");
@@ -98,12 +73,11 @@ public class Book {
 		return builder.toString();
 	}
 
-	/**
-	 * Thuc hien mot buoc xu ly rieng cua class nay trong luong chuong trinh.
-	 */
+	// Thuc hien mot buoc xu ly rieng cua class nay trong luong chuong trinh.
+
 	@Override
 	public String toString() {
-		return "idBook=" + idBook + ", title=" + title + ", author=" + author + ", category=" + category
-				+ ", status=" + status;
+		return "idBook=" + idBook + ", title=" + title + ", author=" + author + ", category=" + category + ", status="
+				+ status;
 	}
 }

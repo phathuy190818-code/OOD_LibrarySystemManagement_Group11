@@ -14,10 +14,12 @@ public class AddBookCommand implements Command {
 		this.bookService = bookService;
 		this.book = book;
 	}
+
 //Ham thuc thi
 	public boolean execute() {
 
 		// Goi BookService de thuc hien chuc nang them sach.
 		return bookService.addBook(book);
 	}
+
 }

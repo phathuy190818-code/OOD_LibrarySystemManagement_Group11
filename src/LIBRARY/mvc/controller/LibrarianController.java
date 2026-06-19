@@ -18,20 +18,17 @@ import LIBRARY.strategy.BookReport;
 import LIBRARY.strategy.CustomerReport;
 import LIBRARY.util.DateUtil;
 
-/**
- * Class LibrarianController: Controller trong mo hinh MVC: nhan su kien tu View
- * va goi Model/Service xu ly.
- */
+//Class LibrarianController: Controller trong mo hinh MVC: nhan su kien tu View va goi Model/Service xu ly.
+
 public class LibrarianController {
 	private LibrarianView view;
 	private LibrarySystem system;
 	private AppController appController;
 	private CommandInvoker invoker;
 
-	/**
-	 * Constructor khoi tao doi tuong LibrarianController va gan cac phu thuoc/du
-	 * lieu ban dau.
-	 */
+	// Constructor khoi tao doi tuong LibrarianController va gan cac phu thuoc du
+	// lieu ban dau.
+
 	public LibrarianController(LibrarianView view, LibrarySystem system, AppController appController) {
 		this.view = view;
 		this.system = system;
@@ -40,25 +37,16 @@ public class LibrarianController {
 		bindEvents();
 	}
 
-	/**
-	 * Thuc hien mot buoc xu ly rieng cua class nay trong luong chuong trinh.
-	 */
 	private void bindEvents() {
 		view.addAddBookListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
-			@Override
+
 			public void actionPerformed(ActionEvent e) {
 				addBook();
 			}
 		});
 
 		view.addRemoveBookListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
-			@Override
+
 			public void actionPerformed(ActionEvent e) {
 				removeBook();
 			}
@@ -72,19 +60,14 @@ public class LibrarianController {
 		});
 
 		view.addReturnBookListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
-			@Override
+
 			public void actionPerformed(ActionEvent e) {
 				returnBook();
 			}
 		});
 
 		view.addCustomerReportListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
+
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				system.getReportService().setStrategy(new CustomerReport(system.getDatabases()));
@@ -93,10 +76,7 @@ public class LibrarianController {
 		});
 
 		view.addBookReportListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
-			@Override
+
 			public void actionPerformed(ActionEvent e) {
 				system.getReportService().setStrategy(new BookReport(system.getDatabases()));
 				view.showReport(system.getReportService().generateReport());
@@ -104,24 +84,19 @@ public class LibrarianController {
 		});
 
 		view.addRefreshListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
-			@Override
+
 			public void actionPerformed(ActionEvent e) {
 				refreshAll();
 			}
 		});
 
 		view.addLogoutListener(new ActionListener() {
-			/**
-			 * Ham callback duoc Swing goi khi su kien xay ra.
-			 */
-			@Override
+
 			public void actionPerformed(ActionEvent e) {
 				appController.showLoginView();
 			}
 		});
+
 	}
 
 	private void addBook() {
@@ -211,6 +186,10 @@ public class LibrarianController {
 		view.showMessage(result ? "Muon sach thanh cong!" : "Muon sach khong thanh cong!");
 		// neu muon sach thanh cong (result = true) se hien thi thong bao "muon thanh
 		// cong" va nguoc lai
+
+		if (result) {
+			view.clearBorrowReturnForm();
+		}
 		refreshAll();
 	}
 
@@ -225,6 +204,7 @@ public class LibrarianController {
 			message += "\nSo ngay tre: " + result.getOverdueDays() + "\nTien phat: " + result.getFine();
 		}
 		view.showMessage(message);
+		view.clearBorrowReturnForm();
 		refreshAll();
 	}
 
@@ -235,10 +215,10 @@ public class LibrarianController {
 		view.refreshHistories(system.getDatabases().getHistories());
 	}
 
-	/**
-	 * Tra ve true/false de cho biet dieu kien dang kiem tra co dung khong.
-	 */
+	// Tra ve true/false de cho biet dieu kien dang kiem tra co dung khong.
+
 	private boolean isBlank(String value) {
 		return value == null || value.trim().equals("");
 	}
+
 }
