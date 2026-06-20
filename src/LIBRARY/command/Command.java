@@ -7,4 +7,5 @@ public interface Command {
 	// Thuc thi lenh va tra ve ket qua thanh cong hay that bai.
 	public boolean execute();
 
+	public boolean undo();
 }

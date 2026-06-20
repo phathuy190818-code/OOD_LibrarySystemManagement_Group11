@@ -48,6 +48,7 @@ public class LibrarianView extends JFrame {
 	private JButton bookReportButton;
 	private JButton refreshButton;
 	private JButton logoutButton;
+	private JButton undoButton;
 
 	private DefaultTableModel bookModel;
 	private DefaultTableModel customerModel;
@@ -202,11 +203,13 @@ public class LibrarianView extends JFrame {
 		customerReportButton = new JButton("Thong ke KH vi pham");
 		bookReportButton = new JButton("Thong ke sach dang muon");
 		refreshButton = new JButton("Lam moi");
+		undoButton = new JButton("Hoan tac");
 
 		panel.add(removeBookButton);
 		panel.add(customerReportButton);
 		panel.add(bookReportButton);
 		panel.add(refreshButton);
+		panel.add(undoButton);
 
 		return panel;
 	}
@@ -431,4 +434,7 @@ public class LibrarianView extends JFrame {
 		}
 	}
 
+	public void addUndo(ActionListener listener) {
+		undoButton.addActionListener(listener);
+	}
 }

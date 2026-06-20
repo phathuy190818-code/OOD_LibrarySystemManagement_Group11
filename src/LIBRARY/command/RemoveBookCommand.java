@@ -25,4 +25,10 @@ public class RemoveBookCommand implements Command {
 		return bookService.removeBook(id);
 	}
 
+	@Override
+	public boolean undo() {
+		// TODO Auto-generated method stub
+		return bookService.addBook(removed);
+	}
+
 }

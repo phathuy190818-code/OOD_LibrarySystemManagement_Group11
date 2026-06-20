@@ -27,4 +27,8 @@ public class CommandInvoker {
 		return result;
 	}
 
+	public boolean undo() {
+		Command command = history.pop();
+		return command.undo();
+	}
 }

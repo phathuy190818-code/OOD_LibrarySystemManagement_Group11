@@ -96,7 +96,14 @@ public class LibrarianController {
 				appController.showLoginView();
 			}
 		});
+		view.addUndo(new ActionListener() {
 
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				undoListener();
+			}
+
+		});
 	}
 
 	private void addBook() {
@@ -221,4 +228,13 @@ public class LibrarianController {
 		return value == null || value.trim().equals("");
 	}
 
+	public void undoListener() {
+		boolean result = invoker.undo();
+		if (result) {
+			view.showMessage("Hoan tac thanh cong");
+		} else {
+			view.showMessage("Hoan tac that bai");
+		}
+		refreshAll();
+	}
 }
